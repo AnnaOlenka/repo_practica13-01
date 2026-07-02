@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Menú — Sazón Criolla{% endblock %}
+{% block content %}
+
+<style>
+    .hero { margin-bottom: 28px; }
+    .hero h1 { font-size: 26px; margin: 0 0 6px; }
+    .hero p { color: var(--muted); margin: 0; }
+
+    .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; align-items: center; }
+    .toolbar form { display: flex; gap: 8px; }
+    .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px;
+        font-size: 13px; text-decoration: none; color: var(--muted);
+    }
+    .pill.active { border-color: var(--accent); color: var(--accent); }
+    .pill .icon { width: 15px; height: 15px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+    .plato-card {
+        background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+        padding: 16px; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--text);
+    }
+    .plato-card:hover { border-color: var(--accent); }
+    .plato-thumb {
+        height: 110px; border-radius: 8px; background: #1f232c; display: flex; align-items: center; justify-content: center;
+    }
+    .plato-thumb .icon { width: 34px; height: 34px; stroke: var(--accent); }
+    .plato-card h3 { margin: 0; font-size: 15px; }
+    .plato-tags { display: flex; gap: 6px; }
+    .tag { font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .plato-price { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .plato-price strong { color: var(--accent); font-size: 16px; }
+    .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+</style>
+
+<div class="hero">
+    <h1>Nuestro menú</h1>
+    <p>Explora los platos disponibles hoy y arma tu pedido.</p>
+</div>
+
+<div class="toolbar">
+    <div class="cat-pills">
+        <a class="pill {% if not categoria_activa %}active{% endif %}" href="{% url 'menu:menu_list' %}">Todas</a>
+        {% for cat in categorias %}
+        <a class="pill {% if categoria_activa == cat.slug %}active{% endif %}"
+           href="?categoria={{ cat.slug }}">{{ cat.nombre }}</a>
+        {% endfor %}
+    </div>
+    <form method="get">
+        {% if categoria_activa %}<input type="hidden" name="categoria" value="{{ categoria_activa }}">{% endif %}
+        <input type="text" name="q" placeholder="Buscar plato..." value="{{ q }}">
+        <button class="btn secondary" type="submit">Buscar</button>
+    </form>
+</div>
+
+{% if platos %}
+<div class="grid">
+    {% for plato in platos %}
+    <a class="plato-card" href="{% url 'menu:plato_detail' plato.slug %}">
+        <div class="plato-thumb">
+            {% if plato.imagen %}
+                <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">
+            {% else %}
+                <svg class="icon" viewBox="0 0 24 24" stroke-width="1.6"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
+            {% endif %}
+        </div>
+        <h3>{{ plato.nombre }}</h3>
+        <div class="plato-tags">
+            {% if plato.vegetariano %}<span class="tag">Vegetariano</span>{% endif %}
+            {% if plato.picante %}<span class="tag">Picante</span>{% endif %}
+        </div>
+        <div class="plato-price">
+            <span style="color:var(--muted);font-size:12px;">{{ plato.tiempo_preparacion_min }} min</span>
+            <strong>S/ {{ plato.precio }}</strong>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty">No se encontraron platos con esos filtros.</div>
+{% endif %}
+
+{% endblock %}

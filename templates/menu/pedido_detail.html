@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Pedido #{{ pedido.id }} — Sazón Criolla{% endblock %}
+{% block content %}
+<style>
+    h1 { font-size: 22px; margin-bottom: 4px; }
+    .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+    .total-row { display: flex; justify-content: flex-end; gap: 24px; align-items: center; }
+    .total-row .amount { font-size: 20px; color: var(--accent); font-weight: 700; }
+</style>
+
+<h1>Pedido #{{ pedido.id }} <span class="badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span></h1>
+<div class="sub">Mesa {{ pedido.mesa }} · {{ pedido.creado|date:"d/m/Y H:i" }}{% if pedido.notas %} · "{{ pedido.notas }}"{% endif %}</div>
+
+<table>
+    <thead><tr><th>Plato</th><th>Cantidad</th><th>Precio unit.</th><th>Subtotal</th></tr></thead>
+    <tbody>
+        {% for item in pedido.items.all %}
+        <tr>
+            <td>{{ item.plato.nombre }}</td>
+            <td>{{ item.cantidad }}</td>
+            <td>S/ {{ item.precio_unitario }}</td>
+            <td>S/ {{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="total-row">
+    <span>Total</span>
+    <span class="amount">S/ {{ pedido.total }}</span>
+</div>
+{% endblock %}

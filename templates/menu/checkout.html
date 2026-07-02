@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Confirmar pedido — Sazón Criolla{% endblock %}
+{% block content %}
+<style>
+    .layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start; }
+    h1 { font-size: 22px; margin-bottom: 20px; }
+    .summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .summary li { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; list-style: none; }
+    .summary ul { margin: 0 0 10px; padding: 0; }
+    .summary .total { display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+</style>
+
+<h1>Confirmar pedido</h1>
+<div class="layout">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+        </div>
+        {% endfor %}
+        <button class="btn" type="submit">Confirmar pedido</button>
+    </form>
+
+    <div class="summary">
+        <ul>
+        {% for item in cart %}
+            <li><span>{{ item.cantidad }}x {{ item.plato.nombre }}</span><span>S/ {{ item.subtotal }}</span></li>
+        {% endfor %}
+        </ul>
+        <div class="total"><span>Total</span><span>S/ {{ cart.get_total }}</span></div>
+    </div>
+</div>
+{% endblock %}

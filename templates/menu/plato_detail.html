@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}{{ plato.nombre }} — Sazón Criolla{% endblock %}
+{% block content %}
+<style>
+    .detail { display: grid; grid-template-columns: 320px 1fr; gap: 32px; }
+    .detail-thumb { height: 260px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+    .detail-thumb .icon { width: 64px; height: 64px; stroke: var(--accent); stroke-width: 1.4; }
+    .detail-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+    .detail h1 { margin: 0 0 8px; font-size: 26px; }
+    .detail .cat { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .detail .price { font-size: 24px; color: var(--accent); font-weight: 700; margin-bottom: 16px; }
+    .detail .desc { color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+    .meta-row { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .add-form { display: flex; gap: 10px; align-items: center; }
+    .add-form input[type=number] { width: 70px; }
+    .related { margin-top: 40px; }
+    .related h2 { font-size: 16px; margin-bottom: 14px; }
+    .related-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .related-grid a { text-decoration: none; color: var(--text); font-size: 13px; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+    @media (max-width: 700px) { .detail { grid-template-columns: 1fr; } }
+</style>
+
+<div class="detail">
+    <div class="detail-thumb">
+        {% if plato.imagen %}
+            <img src="{{ plato.imagen.url }}" alt="{{ plato.nombre }}">
+        {% else %}
+            <svg class="icon" viewBox="0 0 24 24" stroke-width="1.4"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
+        {% endif %}
+    </div>
+    <div>
+        <div class="cat">{{ plato.categoria.nombre }}</div>
+        <h1>{{ plato.nombre }}</h1>
+        <div class="price">S/ {{ plato.precio }} <span style="font-size:13px;color:var(--muted);font-weight:400;">(S/ {{ plato.precio_con_igv }} con IGV)</span></div>
+        <p class="desc">{{ plato.descripcion|default:"Preparado con ingredientes frescos de nuestra cocina." }}</p>
+        <div class="meta-row">
+            <span class="badge">{{ plato.tiempo_preparacion_min }} min de preparación</span>
+            {% if plato.vegetariano %}<span class="badge">Vegetariano</span>{% endif %}
+            {% if plato.picante %}<span class="badge">Picante</span>{% endif %}
+        </div>
+
+        {% if plato.disponible %}
+        <form class="add-form" method="post" action="{% url 'menu:cart_add' plato.id %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'menu:plato_detail' plato.slug %}">
+            <input type="number" name="cantidad" value="1" min="1">
+            <button class="btn" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" style="stroke:#1a1300;width:16px;height:16px;"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                Añadir al carrito
+            </button>
+        </form>
+        {% else %}
+        <span class="badge estado-cancelado">No disponible por ahora</span>
+        {% endif %}
+    </div>
+</div>
+
+{% if relacionados %}
+<div class="related">
+    <h2>También te puede interesar</h2>
+    <div class="related-grid">
+        {% for r in relacionados %}
+        <a href="{% url 'menu:plato_detail' r.slug %}">{{ r.nombre }} — S/ {{ r.precio }}</a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

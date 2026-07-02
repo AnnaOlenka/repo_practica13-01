@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Carrito — Sazón Criolla{% endblock %}
+{% block content %}
+<style>
+    h1 { font-size: 22px; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+    .qty-form { display: flex; gap: 6px; align-items: center; }
+    .qty-form input { width: 55px; }
+    .total-row { display: flex; justify-content: flex-end; gap: 24px; align-items: center; margin-top: 20px; }
+    .total-row .amount { font-size: 20px; color: var(--accent); font-weight: 700; }
+    .empty { color: var(--muted); padding: 60px 0; text-align: center; }
+</style>
+
+<h1>Tu carrito</h1>
+
+{% if cart|length > 0 %}
+<table>
+    <thead>
+        <tr><th>Plato</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for item in cart %}
+        <tr>
+            <td>{{ item.plato.nombre }}</td>
+            <td>S/ {{ item.precio }}</td>
+            <td>
+                <form class="qty-form" method="post" action="{% url 'menu:cart_update' item.plato.id %}">
+                    {% csrf_token %}
+                    <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1">
+                    <button class="btn secondary" type="submit">Actualizar</button>
+                </form>
+            </td>
+            <td>S/ {{ item.subtotal }}</td>
+            <td>
+                <form method="post" action="{% url 'menu:cart_remove' item.plato.id %}">
+                    {% csrf_token %}
+                    <button class="btn danger" type="submit">Quitar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="total-row">
+    <span>Total</span>
+    <span class="amount">S/ {{ cart.get_total }}</span>
+    <a class="btn" href="{% url 'menu:checkout' %}">Continuar al pedido</a>
+</div>
+{% else %}
+<div class="empty">
+    Tu carrito está vacío. <a href="{% url 'menu:menu_list' %}" style="color:var(--accent);">Ver el menú</a>
+</div>
+{% endif %}
+{% endblock %}

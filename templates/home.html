@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Restaurante — Menú Digital</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card: #171a21;
+            --border: #262b36;
+            --text: #e7e9ee;
+            --muted: #9aa3b2;
+            --accent: #e0a04a;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            padding: 48px 24px;
+        }
+        .wrap { max-width: 880px; margin: 0 auto; }
+        header { margin-bottom: 40px; }
+        header h1 { font-size: 28px; margin: 0 0 8px; }
+        header p { color: var(--muted); margin: 0; line-height: 1.5; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+        a.card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-decoration: none;
+            color: var(--text);
+            transition: border-color .15s ease;
+        }
+        a.card:hover { border-color: var(--accent); }
+        a.card svg { flex-shrink: 0; width: 26px; height: 26px; stroke: var(--accent); }
+        a.card h2 { font-size: 15px; margin: 0 0 4px; }
+        a.card p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.4; }
+        footer { margin-top: 40px; font-size: 12px; color: var(--muted); }
+        code { background: var(--card); padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>API Restaurante — Menú Digital</h1>
+            <p>API RESTful construida con Django REST Framework: categorías, platos y pedidos,
+               con serialización avanzada, HATEOAS, paginación, filtrado, throttling, CORS y
+               documentación OpenAPI automática.</p>
+        </header>
+
+        <div class="grid">
+            <a class="card" href="/api/docs/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <div>
+                    <h2>Swagger UI</h2>
+                    <p>Documentación interactiva OpenAPI 3.0, probar endpoints en vivo.</p>
+                </div>
+            </a>
+
+            <a class="card" href="/api/redoc/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+                <div>
+                    <h2>ReDoc</h2>
+                    <p>Referencia de la API en formato de lectura extendida.</p>
+                </div>
+            </a>
+
+            <a class="card" href="/api/v1/platos/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                <div>
+                    <h2>Platos</h2>
+                    <p><code>GET /api/v1/platos/</code> — catálogo con filtros, búsqueda y paginación.</p>
+                </div>
+            </a>
+
+            <a class="card" href="/api/v1/categorias/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM14 14h6v6h-6zM4 14h6v6H4z"/></svg>
+                <div>
+                    <h2>Categorías</h2>
+                    <p><code>GET /api/v1/categorias/</code> — recurso hipervinculado (HATEOAS).</p>
+                </div>
+            </a>
+
+            <a class="card" href="/api/v1/pedidos/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                <div>
+                    <h2>Pedidos</h2>
+                    <p><code>/api/v1/pedidos/</code> — requiere autenticación; cada cliente ve solo los suyos.</p>
+                </div>
+            </a>
+
+            <a class="card" href="/admin/">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <div>
+                    <h2>Panel Admin</h2>
+                    <p>Gestión directa de categorías, platos y pedidos.</p>
+                </div>
+            </a>
+        </div>
+
+        <footer>Guía Práctica Semana 13 — Desarrollo de Aplicaciones Web (IS093A)</footer>
+    </div>
+</body>
+</html>

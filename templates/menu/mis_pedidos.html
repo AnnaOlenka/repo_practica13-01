@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Mis pedidos — Sazón Criolla{% endblock %}
+{% block content %}
+<style>
+    h1 { font-size: 22px; margin-bottom: 20px; }
+    .pedido-row {
+        display: flex; justify-content: space-between; align-items: center;
+        background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+        padding: 14px 18px; margin-bottom: 10px; text-decoration: none; color: var(--text);
+    }
+    .pedido-row:hover { border-color: var(--accent); }
+    .pedido-row .left { display: flex; flex-direction: column; gap: 4px; }
+    .pedido-row .id { font-weight: 600; }
+    .pedido-row .fecha { font-size: 12px; color: var(--muted); }
+    .pedido-row .right { display: flex; align-items: center; gap: 16px; }
+    .pedido-row .total { font-weight: 700; color: var(--accent); }
+    .empty { color: var(--muted); padding: 60px 0; text-align: center; }
+</style>
+
+<h1>Mis pedidos</h1>
+
+{% if pedidos %}
+    {% for pedido in pedidos %}
+    <a class="pedido-row" href="{% url 'menu:pedido_detail' pedido.pk %}">
+        <div class="left">
+            <span class="id">Pedido #{{ pedido.id }} — Mesa {{ pedido.mesa }}</span>
+            <span class="fecha">{{ pedido.creado|date:"d/m/Y H:i" }}</span>
+        </div>
+        <div class="right">
+            <span class="badge estado-{{ pedido.estado }}">{{ pedido.get_estado_display }}</span>
+            <span class="total">S/ {{ pedido.total }}</span>
+        </div>
+    </a>
+    {% endfor %}
+{% else %}
+    <div class="empty">Todavía no tienes pedidos. <a href="{% url 'menu:menu_list' %}" style="color:var(--accent);">Ver el menú</a></div>
+{% endif %}
+{% endblock %}
